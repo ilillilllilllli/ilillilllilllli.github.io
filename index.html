@@ -5,141 +5,192 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hyeonwoo (Aaron) Kang · GIS, Data Analysis, Data Visualization</title>
   <meta name="description" content="Hyeonwoo (Aaron) Kang: GIS major and computer science minor at the University of Toronto Mississauga.">
-  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap">
   <style>
     :root {
-      --bg: #fbfbf9;
-      --text: #1c1f1e;
-      --muted: #5b625f;
-      --line: #e3e5e1;
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --line: rgba(31, 27, 22, 0.08);
+      --text: #1f1b16;
+      --text-2: #5e554a;
+      --muted: #7b7266;
       --accent: #0f766e;
-      --chip: #eef3f1;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121514;
-        --text: #e8ebe9;
-        --muted: #9aa39f;
-        --line: #2a302e;
-        --accent: #5eead4;
-        --chip: #1c2321;
-      }
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font: 400 16px/1.6 "IBM Plex Sans", system-ui, sans-serif;
     }
-    main, header, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
-    nav { display: flex; gap: 1.25rem; padding: 1.5rem 0; font-size: 0.95rem; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover, nav a:focus-visible { color: var(--accent); }
-    .hero { padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); }
-    h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; margin: 0 0 0.75rem; }
-    .tagline { color: var(--accent); font-weight: 600; margin: 0 0 1rem; }
-    .lede { color: var(--muted); font-size: 1.1rem; margin: 0; }
-    section { padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
-    h2 { font-size: 1.25rem; margin: 0 0 1rem; }
-    h3 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--muted); font-weight: 600; }
-    p { margin: 0 0 1rem; }
-    .skills { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
-    .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .chips li { background: var(--chip); border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.95rem; }
-    .muted { color: var(--muted); }
-    .card { border: 1px dashed var(--line); border-radius: 0.75rem; padding: 1.25rem; }
-    .card p { margin: 0; }
-    ul.plain { padding-left: 1.2rem; margin: 0; }
-    a { color: var(--accent); }
-    .contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-    footer { padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; }
+    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+    a { color: var(--accent); text-underline-offset: 4px; transition: color 150ms var(--ease); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+    nav { display: flex; gap: 24px; height: 64px; align-items: center; font-size: 15px; }
+    nav a { color: var(--text-2); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 64px 0 96px;
+    }
+    .coords { font: 400 13px/20px var(--mono); color: var(--muted); margin: 0 0 16px; }
+    h1 { font-size: 56px; line-height: 1.04; font-weight: 500; letter-spacing: -0.03em; margin: 0 0 24px; }
+    .tagline { font-size: 20px; line-height: 28px; margin: 0 0 12px; }
+    .lede { font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 36rem; margin: 0; }
+    .map {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .map img { display: block; width: 100%; height: auto; aspect-ratio: 480 / 440; }
+
+    section {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      gap: 32px;
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+    }
+    h2 { font-size: 16px; line-height: 24px; font-weight: 500; margin: 0; }
+    h3 { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text-2); margin: 0 0 8px; }
+    p { margin: 0; }
+    .body { max-width: 40rem; }
+
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li { background: var(--raised); border-radius: 6px; padding: 4px 12px; font-size: 14px; line-height: 20px; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; max-width: 40rem; }
+    .card h3 { color: var(--text); font-weight: 500; font-size: 15px; }
+    .card p { color: var(--text-2); }
+
+    .school { margin-bottom: 24px; }
+    .school strong { font-weight: 500; }
+    .school span { display: block; color: var(--text-2); }
+    .courses { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .courses li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+    .courses code { font: 400 14px/1.6 var(--mono); color: var(--muted); }
+
+    .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 800px) {
+      .wrap { padding: 0 20px; }
+      nav { flex-wrap: wrap; gap: 8px 16px; height: auto; padding: 20px 0; }
+      .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 64px; }
+      h1 { font-size: 40px; }
+      section { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
+      .skills { grid-template-columns: 1fr; gap: 16px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="hero">
-      <h1>Hyeonwoo (Aaron) Kang</h1>
-      <p class="tagline">GIS · Data Analysis · Data Visualization</p>
-      <p class="lede">I turn spatial data into clear maps, sound analysis and decisions people can act on.</p>
-    </div>
-  </header>
-
-  <main>
-    <section id="about">
-      <h2>About</h2>
-      <p>I'm a GIS major with a computer science minor at the University of Toronto Mississauga. I like working with spatial data from start to finish: cleaning it, analysing it, and turning it into maps and charts that answer real questions about cities and infrastructure.</p>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="skills">
+  <div class="wrap">
+    <header>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hero">
         <div>
-          <h3>GIS</h3>
-          <ul class="chips">
-            <li>ArcGIS Pro</li>
-            <li>ArcPy</li>
-          </ul>
+          <p class="coords">43.548° N · 79.663° W</p>
+          <h1>Hyeonwoo (Aaron) Kang</h1>
+          <p class="tagline">GIS · Data Analysis · Data Visualization</p>
+          <p class="lede">I turn spatial data into clear maps, sound analysis and decisions people can act on</p>
         </div>
-        <div>
-          <h3>Data analysis</h3>
-          <ul class="chips">
-            <li>Python</li>
-            <li>R</li>
-            <li>SQL</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Visualization</h3>
-          <ul class="chips">
-            <li>Maps &amp; cartography</li>
-          </ul>
-        </div>
+        <figure class="map">
+          <img src="map.svg" alt="" width="480" height="440">
+        </figure>
       </div>
-    </section>
+    </header>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="card">
-        <h3>Coming soon</h3>
-        <p class="muted">I'm working on my first solo projects in GIS, data analysis and data visualization. They'll be shared here soon.</p>
-      </div>
-    </section>
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p class="body">I'm a GIS major with a computer science minor at the University of Toronto Mississauga. I like working with spatial data from start to finish: cleaning it, analysing it, and turning it into maps and charts that answer real questions about cities and infrastructure.</p>
+      </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <p><strong>University of Toronto Mississauga</strong><br>
-        <span class="muted">Major in Geographic Information Systems · Minor in Computer Science</span></p>
-      <h3>Relevant courses</h3>
-      <ul class="plain">
-        <li>GGR442 GIS Capstone Project (with an industry partner)</li>
-        <li>GGR444 Space Time Data Analysis</li>
-        <li>GGR381 Spatial Database</li>
-        <li>GGR370 The Geography of Transportation</li>
-        <li>GGR337 Environmental Remote Sensing</li>
-        <li>GGR321 Advanced GIScience</li>
-        <li>GGR278 Introduction to GIScience</li>
-        <li>GGR276 Spatial Data Science I</li>
-      </ul>
-    </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>GIS</h3>
+            <ul class="tags">
+              <li>ArcGIS Pro</li>
+              <li>ArcPy</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Data analysis</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>R</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Visualization</h3>
+            <ul class="tags">
+              <li>Maps &amp; cartography</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <ul class="contact">
-        <li>Email: <a href="mailto:ahwkang47@gmail.com">ahwkang47@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/aaron-hyeonwoo-kang-b3b471256/">LinkedIn</a></li>
-        <li><a href="https://github.com/ilillilllilllli">GitHub</a></li>
-      </ul>
-    </section>
-  </main>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="card">
+          <h3>Coming soon</h3>
+          <p>I'm working on my first solo projects in GIS, data analysis and data visualization. They'll be shared here soon.</p>
+        </div>
+      </section>
 
-  <footer>© 2026 Hyeonwoo (Aaron) Kang</footer>
+      <section id="education">
+        <h2>Education</h2>
+        <div>
+          <p class="school"><strong>University of Toronto Mississauga</strong>
+            <span>Major in Geographic Information Systems · Minor in Computer Science</span></p>
+          <h3>Relevant courses</h3>
+          <ul class="courses">
+            <li><code>GGR442</code><span>GIS Capstone Project (with an industry partner)</span></li>
+            <li><code>GGR444</code><span>Space Time Data Analysis</span></li>
+            <li><code>GGR381</code><span>Spatial Database</span></li>
+            <li><code>GGR370</code><span>The Geography of Transportation</span></li>
+            <li><code>GGR337</code><span>Environmental Remote Sensing</span></li>
+            <li><code>GGR321</code><span>Advanced GIScience</span></li>
+            <li><code>GGR278</code><span>Introduction to GIScience</span></li>
+            <li><code>GGR276</code><span>Spatial Data Science I</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <ul class="contact">
+          <li><a href="mailto:ahwkang47@gmail.com">ahwkang47@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/aaron-hyeonwoo-kang-b3b471256/">LinkedIn</a></li>
+          <li><a href="https://github.com/ilillilllilllli">GitHub</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>© 2026 Hyeonwoo (Aaron) Kang</footer>
+  </div>
 </body>
 </html>
