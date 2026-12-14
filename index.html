@@ -8,93 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap">
-  <style>
-    :root {
-      --bg: #f7f4ee;
-      --card: #fdfbf7;
-      --raised: #efe9df;
-      --line: rgba(31, 27, 22, 0.08);
-      --text: #1f1b16;
-      --text-2: #5e554a;
-      --muted: #7b7266;
-      --accent: #0f766e;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 400 16px/1.6 "IBM Plex Sans", system-ui, sans-serif;
-    }
-    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
-    a { color: var(--accent); text-underline-offset: 4px; transition: color 150ms var(--ease); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-
-    nav { display: flex; gap: 24px; height: 64px; align-items: center; font-size: 15px; }
-    nav a { color: var(--text-2); text-decoration: none; }
-    nav a:hover { color: var(--text); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      padding: 64px 0 96px;
-    }
-    h1 { font-size: 56px; line-height: 1.04; font-weight: 500; letter-spacing: -0.03em; margin: 0 0 24px; }
-    .tagline { font-size: 20px; line-height: 28px; margin: 0 0 12px; }
-    .lede { font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 36rem; margin: 0; }
-    .map {
-      margin: 0;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .map img { display: block; width: 100%; height: auto; aspect-ratio: 480 / 440; }
-
-    section {
-      display: grid;
-      grid-template-columns: 224px 1fr;
-      gap: 32px;
-      padding: 48px 0;
-      border-top: 1px solid var(--line);
-    }
-    h2 { font-size: 16px; line-height: 24px; font-weight: 500; margin: 0; }
-    h3 { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text-2); margin: 0 0 8px; }
-    p { margin: 0; }
-    .body { max-width: 40rem; }
-
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .tags li { background: var(--raised); border-radius: 6px; padding: 4px 12px; font-size: 14px; line-height: 20px; }
-
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; max-width: 40rem; }
-    .card h3 { color: var(--text); font-weight: 500; font-size: 15px; }
-    .card p { color: var(--text-2); }
-
-    .school { margin-bottom: 24px; }
-    .school strong { font-weight: 500; }
-    .school span { display: block; color: var(--text-2); }
-    .courses { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-    .courses li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
-    .courses code { font: 400 14px/1.6 var(--mono); color: var(--muted); }
-
-    .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
-
-    footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 800px) {
-      .wrap { padding: 0 20px; }
-      nav { flex-wrap: wrap; gap: 8px 16px; height: auto; padding: 20px 0; }
-      .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 64px; }
-      h1 { font-size: 40px; }
-      section { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
-      .skills { grid-template-columns: 1fr; gap: 16px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="wrap">
@@ -105,6 +19,7 @@
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
+        <a href="works.html">My Works</a>
       </nav>
       <div class="hero">
         <div>
@@ -155,9 +70,19 @@
 
       <section id="projects">
         <h2>Projects</h2>
-        <div class="card">
-          <h3>Coming soon</h3>
-          <p>I'm working on my first solo projects in GIS, data analysis and data visualization. They'll be shared here soon.</p>
+        <div class="projects">
+          <!-- Project card template: copy for each project, and replace the Coming soon card.
+          <article class="card">
+            <h3>Project title</h3>
+            <p>One or two sentences: the question, the data, what you found.</p>
+            <ul class="tags"><li>ArcGIS Pro</li><li>Python</li></ul>
+            <a class="more" href="works.html#project-id">See the maps in My Works</a>
+          </article>
+          -->
+          <article class="card">
+            <h3>Coming soon</h3>
+            <p>I'm working on my first solo projects in GIS, data analysis and data visualization. They'll be shared here soon.</p>
+          </article>
         </div>
       </section>
 
